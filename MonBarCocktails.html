@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon bar à cocktails</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Playfair+Display:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#14302b;--mute:#5d726d;--acc:#e4572e;--acc2:#1f8a7d;--line:#d3dfdb;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1f1c;--card:#172a26;--ink:#e8f1ee;--mute:#93aaa4;--acc:#ff7a52;--acc2:#4fc4b5;--line:#27403a;--on:#0f1f1c}}
+:root[data-theme="dark"]{--bg:#0f1f1c;--card:#172a26;--ink:#e8f1ee;--mute:#93aaa4;--acc:#ff7a52;--acc2:#4fc4b5;--line:#27403a;--on:#0f1f1c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 16px 90px}
+h1{font-size:2rem;font-weight:800;margin:8px 0 2px;letter-spacing:-.02em}
+h2{font-size:1.15rem;margin:22px 0 8px}
+.sub{color:var(--mute);margin:0 0 12px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;padding:14px 4px;border:0;background:none;color:var(--mute);font:600 15px inherit;font-family:inherit;cursor:pointer}
+nav button.on{color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;font-size:.95rem;cursor:pointer}
+.chip.on{background:var(--acc2);border-color:var(--acc2);color:var(--on);font-weight:600}
+.chip:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+details>summary{list-style:none;padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+.nm{font-weight:800;font-size:1.1rem}
+.tag{font-size:.8rem;color:var(--mute)}
+.miss{color:var(--acc);font-size:.85rem;font-weight:600}
+.body{padding:0 16px 16px}
+.body ul{padding-left:18px;margin:6px 0}
+.body li.no{color:var(--acc);font-weight:600}
+.body p{margin:8px 0 0}
+.btn{background:var(--acc);color:var(--on);border:0;border-radius:12px;padding:14px 20px;font:800 1rem inherit;font-family:inherit;cursor:pointer;width:100%;margin:6px 0 12px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.empty{color:var(--mute);padding:20px 0}
+.tools{display:flex;gap:8px;margin-top:14px}
+.tools button{flex:1}
+.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+body{background:radial-gradient(circle at 5% -5%,color-mix(in srgb,var(--acc) 25%,transparent),transparent 45%),radial-gradient(circle at 100% 5%,color-mix(in srgb,var(--acc2) 28%,transparent),transparent 40%),var(--bg);background-attachment:fixed}
+h1{font-size:clamp(2.2rem,8vw,3.4rem);background:linear-gradient(90deg,var(--acc),#ffb703,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+h2{font-size:1.25rem}
+nav button{font-size:.8rem;line-height:1.2;padding:8px 4px}
+nav button.on{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.chip{transition:transform .15s}.chip:active{transform:scale(.92)}
+.chip.on{background:linear-gradient(135deg,var(--acc2),color-mix(in srgb,var(--acc2) 60%,#ffb703));transform:rotate(-1.5deg)}
+.card{border-left:8px solid var(--c,var(--acc2));border-radius:18px;box-shadow:0 6px 18px -10px var(--c,#000)}
+summary .em{font-size:1.8rem;width:3.2rem;height:3.2rem;flex:none;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--c) 25%,transparent)}
+summary .tx{flex:1;min-width:0}
+.nm{font-size:1.15rem}
+details[open] .em{transform:rotate(-12deg) scale(1.1)}
+.btn{font-size:1.1rem;padding:18px;border-radius:18px;box-shadow:0 8px 0 -3px color-mix(in srgb,var(--acc) 55%,#000)}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.btn.ghost{background:var(--card);box-shadow:none}
+#res .card{animation:pop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+@media(min-width:720px){main{max-width:1000px}#v-list{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}#v-list>h2,#v-list>.chips,#v-list>p{grid-column:1/-1}#v-rnd{max-width:520px;margin:0 auto}#v-bar .chip{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+summary .em{width:4.2rem;height:4.2rem;border-radius:16px;padding:4px}
+.gl{width:100%;height:100%;color:var(--ink)}
+.pic{width:130px;height:130px;margin:0 auto 6px}
+.pic .gl{filter:drop-shadow(0 8px 8px color-mix(in srgb,var(--c) 45%,transparent))}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}.prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#ffb703);transition:width .3s}
+.q-big{font-size:clamp(1.7rem,6vw,2.5rem);font-weight:800;line-height:1.15;margin:6px 0 18px;letter-spacing:-.01em}
+.opts{display:grid;gap:10px}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;font:700 1.1rem inherit;font-family:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:transform .12s,border-color .12s}
+.opt:hover{border-color:var(--acc2)}.opt:active{border-color:var(--acc);transform:scale(.98)}
+.why{margin:18px 0 -4px;font-weight:700;color:var(--acc2)}
+@media(min-width:720px){#v-q{max-width:640px;margin:0 auto}}
+nav button{font-size:.75rem}
+.speech{margin:10px 0 6px;padding:14px 16px;border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card));border-radius:0 14px 14px 0;font-style:italic;line-height:1.6}
+.speech::before{content:"À dire au client";display:block;font-size:.75rem;font-style:normal;font-weight:700;color:var(--acc);margin-bottom:4px}
+
+:root{--bg:#eef3f1;--card:#fff;--ink:#14302b;--mute:#5d726d;--acc:#e4572e;--acc2:#1f8a7d;--line:#d3dfdb;--on:#fff;--serif:"Playfair Display",Georgia,serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1f1c;--card:#172a26;--ink:#e8f1ee;--mute:#93aaa4;--acc:#ff7a52;--acc2:#4fc4b5;--line:#27403a;--on:#0f1f1c}}
+:root[data-theme="dark"]{--bg:#0f1f1c;--card:#172a26;--ink:#e8f1ee;--mute:#93aaa4;--acc:#ff7a52;--acc2:#4fc4b5;--line:#27403a;--on:#0f1f1c}
+body{background:radial-gradient(circle at 12% -8%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 42%),radial-gradient(circle at 92% 4%,color-mix(in srgb,var(--acc2) 24%,transparent),transparent 38%),radial-gradient(circle at 50% 110%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 45%),var(--bg);background-attachment:fixed}
+main{padding-top:24px;padding-bottom:120px}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.4rem,9vw,4rem);letter-spacing:-.02em;line-height:1.05;background:linear-gradient(90deg,var(--acc),#ffb703,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 4px}
+h2{font-family:var(--serif);font-weight:700;font-size:1.5rem;display:flex;align-items:center;gap:12px;margin:30px 0 12px;color:var(--ink)}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--acc2),transparent)}
+.cat{margin:6px 0 22px}
+.cat-h{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 -12px 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.cat-h h2{margin:0;flex:1;font-size:1.45rem}.cat-h h2::after{display:none}
+.cat-i{font-size:1.6rem;width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--acc2) 20%,transparent)}
+.cat-n{font-weight:700;font-size:.9rem;color:var(--acc2);border:1.5px solid var(--acc2);border-radius:99px;padding:2px 10px;font-variant-numeric:tabular-nums}
+.chip{padding:9px 15px;background:var(--card)}.chip:hover{border-color:var(--acc2)}
+.chip.on{background:linear-gradient(135deg,var(--acc2),color-mix(in srgb,var(--acc2) 60%,#ffb703));border-color:transparent;color:var(--on);transform:none;box-shadow:0 4px 14px -6px var(--acc2)}
+.chip.on::before{content:"✓ "}
+.tools .chip{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--acc2));border-radius:20px;box-shadow:0 12px 28px -18px var(--c,#000)}
+.nm{font-family:var(--serif);font-size:1.3rem;font-weight:700}
+summary .em{background:color-mix(in srgb,var(--c) 18%,var(--card));border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.miss{background:color-mix(in srgb,var(--acc) 14%,transparent);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.body{border-top:1px dashed var(--line);margin:0 16px;padding:14px 0 16px}
+.pic{width:140px;height:140px}
+.btn{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 70%,#ffb703));font-family:var(--serif);font-size:1.15rem;box-shadow:0 10px 24px -12px var(--acc)}
+.btn:active{box-shadow:none}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--acc2);box-shadow:none}
+nav{left:50%;right:auto;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(94vw,560px);border:1px solid var(--line);border-radius:26px;padding:6px;gap:4px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 40px -16px rgba(0,0,0,.45)}
+nav button{border-radius:20px;padding:8px 2px;font-size:.72rem;font-weight:600}
+nav button.on{background:linear-gradient(135deg,var(--acc2),color-mix(in srgb,var(--acc2) 60%,#ffb703));color:var(--on);box-shadow:none}
+.speech{font-family:var(--serif);font-size:1.08rem;line-height:1.65;border-left:3px solid var(--acc2);background:color-mix(in srgb,var(--acc2) 10%,var(--card));border-radius:0 18px 18px 0}
+.speech::before{color:var(--acc2);font-family:"Bricolage Grotesque",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.q-big{font-family:var(--serif)}
+.opt{border:1.5px solid var(--line)}.opt:hover{border-color:var(--acc2);background:color-mix(in srgb,var(--acc2) 8%,var(--card))}
+.why{color:var(--acc2);font-family:var(--serif);font-size:1.15rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Mon bar</h1>
+<p class="sub" id="sub"></p>
+<section id="v-bar"></section>
+<section id="v-list" hidden></section>
+<section id="v-rnd" hidden></section>
+<section id="v-q" hidden></section>
+</main>
+<nav>
+<button data-t="bar" class="on">🍾<br>Mon bar</button>
+<button data-t="list">🍹<br>Cocktails</button>
+<button data-t="rnd">🎲<br>Surprends-moi</button>
+<button data-t="q">🗣️<br>Questionnaire</button>
+</nav>
+<script>
+const ING={
+Alcools:{rb:"Rhum blanc",rn:"Rhum brun",vo:"Vodka",gi:"Gin",te:"Tequila",wh:"Whisky",co:"Cognac",ts:"Triple sec",vr:"Vermouth rouge",vs:"Vermouth sec",ca:"Campari",ap:"Aperol",pr:"Prosecco",lc:"Liqueur de café",am:"Amaretto",an:"Angostura",ch:"Cachaça",cs:"Crème de cassis",vb:"Vin blanc",bi:"Bière",pa:"Pastis",po:"Porto",lp:"Liqueur de pêche",cx:"Crème de cacao",vn:"Vin rouge",lm:"Limoncello",bl:"Crème de whisky (type Baileys)",cg:"Champagne",lf:"Liqueur de framboise",fs:"Liqueur de sureau"},
+"Jus":{jc:"Jus de citron",jv:"Jus de citron vert",jo:"Jus d’orange",ja:"Jus d’ananas",jr:"Jus de cranberry",jp:"Jus de pamplemousse",jt:"Jus de tomate",jm:"Jus de pomme",jg:"Jus de mangue",jf:"Fruit de la passion"},
+"Sodas et autres":{so:"Eau gazeuse",to:"Tonic",gb:"Ginger beer",cl:"Cola",lk:"Lait de coco",cr:"Crème",ex:"Expresso",li:"Limonade",la:"Lait",ec:"Eau de coco",ga:"Ginger ale",tc:"Thé glacé"},
+"Sirops et frais":{ss:"Sirop de sucre",gr:"Grenadine",me:"Menthe fraîche",sm:"Sirop de menthe",mi:"Miel",fr:"Fraises",ba:"Basilic",cc:"Concombre",sf:"Sirop de framboise",sg:"Sirop d’orgeat",fb:"Framboises",rm:"Romarin",gf:"Gingembre frais",af:"Ananas frais"},"Garnitures et extras":{zo:"Zeste d’orange",zc:"Zeste de citron",ct:"Citron jaune",cv:"Citron vert",or:"Orange",ol:"Olives",ce:"Cerise confite",oe:"Blanc d’œuf",se:"Sel",su:"Sucre",pv:"Poivre",tb:"Tabasco",wo:"Sauce Worcestershire",cn:"Cannelle"}
+};
+const NAME={};Object.values(ING).forEach(g=>Object.assign(NAME,g));
+// nom|alcool(1/0)|verre|ingrédients id:quantité|préparation
+const RAW=[
+"Mojito|1|Grand verre|rb:5 cl,jv:3 cl,ss:2 cl,me:8 feuilles,so:à compléter|Écrase la menthe avec le sirop et le citron vert. Ajoute la glace pilée et le rhum, remue, complète d’eau gazeuse.",
+"Daiquiri|1|Coupe|rb:6 cl,jv:3 cl,ss:2 cl|Secoue tous les ingrédients avec de la glace et filtre dans une coupe froide.",
+"Piña colada|1|Grand verre|rb:5 cl,ja:9 cl,lk:3 cl|Mixe ou secoue fort avec de la glace, sers sur glaçons.",
+"Cuba libre|1|Grand verre|rb:5 cl,cl:12 cl,jv:1 cl|Verse le rhum et le citron vert sur glaçons, complète de cola.",
+"Dark ’n’ Stormy|1|Grand verre|rn:5 cl,gb:12 cl,jv:1 cl|Verse le ginger beer sur glaçons, ajoute le citron vert puis le rhum en dernier.",
+"Margarita|1|Verre à bord salé|te:5 cl,ts:2 cl,jv:2 cl|Secoue avec de la glace, filtre sur glaçons dans un verre au bord salé.",
+"Tequila sunrise|1|Grand verre|te:5 cl,jo:10 cl,gr:1 cl|Verse tequila et jus d’orange sur glaçons, laisse tomber la grenadine au fond.",
+"Paloma|1|Grand verre|te:5 cl,jp:8 cl,jv:1 cl,so:à compléter|Verse sur glaçons, complète d’eau gazeuse, remue doucement.",
+"Moscow mule|1|Mug|vo:5 cl,gb:12 cl,jv:1 cl|Verse la vodka et le citron vert sur glaçons, complète de ginger beer.",
+"Screwdriver|1|Grand verre|vo:5 cl,jo:12 cl|Verse sur glaçons et remue.",
+"Cosmopolitan|1|Coupe|vo:4 cl,ts:1,5 cl,jr:3 cl,jv:1,5 cl|Secoue avec de la glace, filtre dans une coupe.",
+"Sea breeze|1|Grand verre|vo:4 cl,jr:12 cl,jp:3 cl|Construis sur glaçons et remue.",
+"Bloody Mary|1|Grand verre|vo:4,5 cl,jt:9 cl,jc:1,5 cl|Mélange sur glaçons, assaisonne (sel, poivre, Tabasco, Worcestershire).",
+"Espresso martini|1|Coupe|vo:5 cl,lc:3 cl,ex:3 cl|Secoue très fort avec de la glace pour obtenir une mousse, filtre dans une coupe.",
+"White Russian|1|Verre court|vo:5 cl,lc:2 cl,cr:3 cl|Verse vodka et liqueur sur glaçons, ajoute la crème en dernier.",
+"Gin tonic|1|Grand verre|gi:5 cl,to:15 cl|Verse le gin sur beaucoup de glaçons, complète de tonic.",
+"Gin fizz|1|Grand verre|gi:5 cl,jc:3 cl,ss:2 cl,so:à compléter|Secoue gin, citron et sirop, filtre sur glaçons, complète d’eau gazeuse.",
+"Tom Collins|1|Grand verre|gi:5 cl,jc:3 cl,ss:2 cl,so:10 cl|Construis sur glaçons, remue, complète d’eau gazeuse.",
+"Negroni|1|Verre court|gi:3 cl,ca:3 cl,vr:3 cl|Remue avec de la glace, filtre sur un gros glaçon.",
+"Martini dry|1|Verre à martini|gi:6 cl,vs:1 cl|Remue longtemps avec de la glace, filtre dans un verre glacé.",
+"Aperol spritz|1|Grand verre|pr:6 cl,ap:4 cl,so:2 cl|Verse sur glaçons dans l’ordre : prosecco, Aperol, eau gazeuse.",
+"Americano|1|Verre court|ca:3 cl,vr:3 cl,so:à compléter|Verse sur glaçons, complète d’eau gazeuse.",
+"Garibaldi|1|Verre court|ca:4 cl,jo:12 cl|Verse le Campari sur glaçons, complète de jus d’orange.",
+"Mimosa|1|Flûte|pr:10 cl,jo:10 cl|Verse le jus d’orange froid, complète de prosecco.",
+"French 75|1|Flûte|gi:3 cl,jc:1,5 cl,ss:1,5 cl,pr:6 cl|Secoue gin, citron et sirop, filtre dans une flûte, complète de prosecco.",
+"Whisky sour|1|Verre court|wh:5 cl,jc:3 cl,ss:2 cl|Secoue avec de la glace, filtre sur glaçons.",
+"Old fashioned|1|Verre court|wh:6 cl,ss:1 cl,an:2 traits|Remue avec de la glace, sers sur un gros glaçon.",
+"Manhattan|1|Coupe|wh:5 cl,vr:2 cl,an:2 traits|Remue avec de la glace, filtre dans une coupe.",
+"Whisky coca|1|Grand verre|wh:4 cl,cl:12 cl|Verse sur glaçons, complète de cola.",
+"Sidecar|1|Coupe|co:5 cl,ts:2 cl,jc:2 cl|Secoue avec de la glace, filtre dans une coupe.",
+"Amaretto sour|1|Verre court|am:5 cl,jc:3 cl,ss:1 cl|Secoue avec de la glace, filtre sur glaçons.",
+"Virgin mojito|0|Grand verre|jv:3 cl,ss:2 cl,me:8 feuilles,so:à compléter|Écrase menthe, sirop et citron vert, ajoute la glace, complète d’eau gazeuse.",
+"Virgin colada|0|Grand verre|ja:12 cl,lk:4 cl|Mixe avec de la glace.",
+"Shirley Temple|0|Grand verre|gb:15 cl,gr:2 cl,jv:1 cl|Verse sur glaçons, remue.",
+"Limonade maison|0|Grand verre|jc:4 cl,ss:3 cl,so:15 cl|Mélange citron et sirop sur glaçons, complète d’eau gazeuse.",
+"Sunrise sans alcool|0|Grand verre|jo:10 cl,ja:5 cl,gr:1 cl|Verse les jus sur glaçons, laisse tomber la grenadine.",
+"Cranberry fizz|0|Grand verre|jr:10 cl,jv:1 cl,so:à compléter|Verse sur glaçons, complète d’eau gazeuse.",
+"Pamplemousse tonic|0|Grand verre|jp:8 cl,to:10 cl|Verse sur glaçons, remue doucement.",
+"Mule sans alcool|0|Mug|gb:15 cl,jv:2 cl,me:4 feuilles|Écrase la menthe, ajoute citron vert, glaçons et ginger beer.",
+"Caipirinha|1|Verre court|ch:5 cl,jv:3 cl,ss:2 cl|Écrase le citron vert avec le sirop, ajoute glace pilée et cachaça.",
+"Kir|1|Verre à vin|vb:12 cl,cs:2 cl|Verse le cassis, puis le vin blanc bien frais.",
+"Kir royal|1|Flûte|pr:12 cl,cs:2 cl|Verse le cassis, complète de prosecco.",
+"Panaché|1|Grand verre|bi:15 cl,li:15 cl|Verse la bière et la limonade bien froides.",
+"Monaco|1|Grand verre|bi:20 cl,li:10 cl,gr:2 cl|Verse la grenadine, la limonade puis la bière.",
+"Diabolo menthe|0|Grand verre|li:25 cl,sm:3 cl|Verse le sirop, complète de limonade.",
+"Spritz Campari|1|Grand verre|pr:6 cl,ca:4 cl,so:2 cl|Verse sur glaçons : prosecco, Campari, eau gazeuse.",
+"Gin basil smash|1|Verre court|gi:6 cl,jc:3 cl,ss:2 cl,ba:8 feuilles|Écrase le basilic avec citron et sirop, ajoute gin et glace, secoue, filtre.",
+"Southside|1|Coupe|gi:5 cl,jc:2,5 cl,ss:2 cl,me:6 feuilles|Secoue avec de la glace, filtre finement.",
+"Bramble|1|Verre court|gi:5 cl,jc:2,5 cl,ss:1,5 cl,cs:1,5 cl|Mélange gin, citron, sirop sur glace pilée, nappe de cassis.",
+"Gimlet|1|Coupe|gi:5 cl,jv:2 cl,ss:1,5 cl|Secoue avec de la glace, filtre dans une coupe.",
+"Gin concombre|1|Grand verre|gi:5 cl,to:12 cl,cc:4 rondelles|Verse gin et tonic sur glaçons, ajoute le concombre.",
+"Bee’s knees|1|Coupe|gi:5 cl,jc:2 cl,mi:2 cl|Dissous le miel dans le citron, secoue avec le gin, filtre.",
+"Gold rush|1|Verre court|wh:5 cl,jc:2,5 cl,mi:2 cl|Secoue avec de la glace, filtre sur glaçons.",
+"Whisky ginger|1|Grand verre|wh:4 cl,gb:12 cl,jv:1 cl|Verse sur glaçons, remue.",
+"Boulevardier|1|Verre court|wh:4 cl,ca:3 cl,vr:3 cl|Remue avec de la glace, filtre sur glaçons.",
+"Irish coffee|1|Mug|wh:4 cl,ex:12 cl,mi:1 cl,cr:3 cl|Mélange whisky, café chaud et miel, verse la crème au dos d’une cuillère.",
+"Planteur|1|Grand verre|rn:5 cl,ja:6 cl,jo:6 cl,gr:1 cl|Verse sur glaçons, remue.",
+"Mai tai|1|Verre court|rn:3 cl,rb:3 cl,ts:1,5 cl,jv:2 cl,ss:1 cl|Secoue avec de la glace, filtre sur glace pilée.",
+"Bahama mama|1|Grand verre|rb:4 cl,ja:6 cl,jo:6 cl,lk:2 cl,gr:1 cl|Secoue, filtre sur glaçons.",
+"Daiquiri fraise|1|Coupe|rb:5 cl,fr:6 fraises,jv:2 cl,ss:2 cl|Mixe avec de la glace.",
+"Tequila tonic|1|Grand verre|te:5 cl,to:12 cl,jv:1 cl|Verse sur glaçons, remue doucement.",
+"Batanga|1|Grand verre|te:5 cl,cl:12 cl,jv:1 cl|Verse sur glaçons, remue.",
+"Matador|1|Coupe|te:5 cl,ja:8 cl,jv:1,5 cl|Secoue avec de la glace, filtre.",
+"El Diablo|1|Grand verre|te:5 cl,cs:1,5 cl,gb:12 cl,jv:1,5 cl|Verse sur glaçons, complète de ginger beer.",
+"Vodka cranberry|1|Grand verre|vo:5 cl,jr:12 cl|Verse sur glaçons, remue.",
+"Greyhound|1|Grand verre|vo:5 cl,jp:12 cl|Verse sur glaçons, remue.",
+"Black Russian|1|Verre court|vo:5 cl,lc:2 cl|Remue sur glaçons.",
+"Kamikaze|1|Verre court|vo:3 cl,ts:3 cl,jv:3 cl|Secoue avec de la glace, filtre.",
+"Lemon drop|1|Coupe|vo:5 cl,jc:3 cl,ss:2 cl|Secoue avec de la glace, filtre.",
+"Cognac tonic|1|Grand verre|co:4 cl,to:12 cl|Verse sur glaçons, remue doucement.",
+"Pamplemousse spritz|1|Grand verre|pr:8 cl,jp:6 cl,so:2 cl|Verse sur glaçons dans cet ordre.",
+"Rossini|1|Flûte|pr:10 cl,fr:4 fraises|Mixe les fraises, verse au fond, complète de prosecco.",
+"Virgin Mary|0|Grand verre|jt:12 cl,jc:1,5 cl|Verse sur glaçons, assaisonne (sel, poivre, Tabasco).",
+"Punch tropical|0|Grand verre|ja:6 cl,jg:6 cl,jo:6 cl,gr:1 cl|Verse les jus sur glaçons, ajoute la grenadine.",
+"Mango lassi|0|Grand verre|jg:12 cl,la:8 cl|Mixe avec de la glace.",
+"Fraise-basilic|0|Grand verre|fr:5 fraises,ba:4 feuilles,jc:3 cl,ss:2 cl,so:à compléter|Écrase fraises et basilic, ajoute citron, sirop, glace, eau gazeuse.",
+"Concombre-menthe|0|Grand verre|cc:4 rondelles,me:6 feuilles,jc:3 cl,ss:2 cl,so:à compléter|Écrase concombre et menthe, ajoute le reste sur glace.",
+"Pomme-gingembre|0|Grand verre|jm:10 cl,gb:10 cl|Verse sur glaçons, remue.",
+"Ananas-menthe|0|Grand verre|ja:12 cl,me:6 feuilles,jv:1 cl,so:à compléter|Écrase la menthe, ajoute jus et glace, complète d’eau gazeuse.",
+"Mangue sunrise|0|Grand verre|jg:10 cl,jo:5 cl,gr:1 cl|Verse les jus, laisse tomber la grenadine.",
+"Citronnade miel-gingembre|0|Grand verre|jc:4 cl,mi:2 cl,gb:12 cl|Dissous le miel dans le citron, ajoute glace et ginger beer.",
+"Roy Rogers|0|Grand verre|cl:15 cl,gr:2 cl|Verse sur glaçons, remue.",
+"Orange sparkle|0|Grand verre|jo:10 cl,li:10 cl|Verse sur glaçons, remue doucement.",
+"Cranberry mule|0|Mug|jr:6 cl,gb:12 cl,jv:1 cl|Verse sur glaçons, remue.",
+"Lait fraise|0|Grand verre|fr:6 fraises,la:20 cl,mi:1 cl|Mixe avec de la glace.",
+"Frappé coco-mangue|0|Grand verre|jg:10 cl,lk:5 cl|Mixe avec de la glace.",
+"Ti’ punch|1|Verre court|rb:5 cl,jv:2 cl,ss:1 cl|Mélange, ajoute un glaçon.",
+"Mojito fraise|1|Grand verre|rb:5 cl,fr:4 fraises,jv:3 cl,ss:2 cl,me:8 feuilles,so:à compléter|Écrase fraises et menthe, ajoute rhum, glace, eau gazeuse.",
+"Mojito mangue|1|Grand verre|rb:5 cl,jg:6 cl,jv:2 cl,me:8 feuilles,so:à compléter|Écrase la menthe, ajoute le reste sur glace pilée.",
+"Mojito coco|1|Grand verre|rb:5 cl,lk:3 cl,jv:3 cl,ss:2 cl,me:8 feuilles|Écrase la menthe, ajoute le reste sur glace pilée.",
+"El Presidente|1|Coupe|rb:4,5 cl,vs:2 cl,ts:1 cl,gr:0,5 cl|Remue avec de la glace, filtre.",
+"Jungle bird|1|Verre court|rn:4,5 cl,ca:2 cl,ja:4,5 cl,jv:1,5 cl,ss:1 cl|Secoue, filtre sur glaçons.",
+"Tequila sour|1|Verre court|te:5 cl,jc:3 cl,ss:2 cl|Secoue, filtre sur glaçons.",
+"Tommy’s margarita|1|Verre court|te:5 cl,jv:3 cl,ss:1,5 cl|Secoue, filtre sur glaçons.",
+"Margarita fraise|1|Verre à bord salé|te:5 cl,ts:2 cl,jv:2 cl,fr:5 fraises|Mixe avec de la glace.",
+"Mexican mule|1|Mug|te:5 cl,gb:12 cl,jv:1,5 cl|Verse sur glaçons, remue.",
+"Bloody Maria|1|Grand verre|te:4,5 cl,jt:9 cl,jc:1,5 cl|Mélange sur glaçons, assaisonne.",
+"Cantarito|1|Grand verre|te:5 cl,jo:5 cl,jp:5 cl,jv:2 cl,so:à compléter|Verse sur glaçons, complète d’eau gazeuse.",
+"Vodka tonic|1|Grand verre|vo:5 cl,to:15 cl|Verse sur glaçons, remue.",
+"Vodka limonade|1|Grand verre|vo:5 cl,li:15 cl|Verse sur glaçons, remue.",
+"Vodka pomme|1|Grand verre|vo:5 cl,jm:12 cl|Verse sur glaçons, remue.",
+"Bay breeze|1|Grand verre|vo:4 cl,jr:6 cl,ja:6 cl|Verse sur glaçons, remue.",
+"Madras|1|Grand verre|vo:4 cl,jr:9 cl,jo:3 cl|Verse sur glaçons, remue.",
+"Woo woo|1|Grand verre|vo:4 cl,lp:2 cl,jr:8 cl|Verse sur glaçons, remue.",
+"Sex on the beach|1|Grand verre|vo:4 cl,lp:2 cl,jo:4 cl,jr:4 cl|Secoue, filtre sur glaçons.",
+"Fuzzy navel|1|Grand verre|lp:4 cl,jo:12 cl|Verse sur glaçons, remue.",
+"Passion martini|1|Coupe|vo:4 cl,jf:4 cl,pr:6 cl|Secoue vodka et passion, filtre, sers avec le prosecco.",
+"Bellini|1|Flûte|pr:10 cl,lp:3 cl|Verse la liqueur, complète de prosecco.",
+"Gin limonade|1|Grand verre|gi:5 cl,li:15 cl|Verse sur glaçons, remue.",
+"Gin pamplemousse|1|Grand verre|gi:5 cl,jp:10 cl,to:5 cl|Verse sur glaçons, remue.",
+"Gin orange|1|Grand verre|gi:5 cl,jo:12 cl|Verse sur glaçons, remue.",
+"Gin rickey|1|Grand verre|gi:5 cl,jv:2 cl,so:12 cl|Verse sur glaçons, remue.",
+"Gin cassis|1|Grand verre|gi:5 cl,cs:1,5 cl,to:12 cl|Verse sur glaçons, remue.",
+"Negroni sbagliato|1|Verre court|pr:3 cl,ca:3 cl,vr:3 cl|Verse sur glaçons, remue doucement.",
+"Martinez|1|Coupe|gi:4,5 cl,vr:4,5 cl,ts:0,5 cl,an:2 traits|Remue avec de la glace, filtre.",
+"Whisky highball|1|Grand verre|wh:5 cl,so:15 cl|Verse sur glaçons, remue.",
+"Mint julep|1|Verre court|wh:6 cl,ss:1 cl,me:8 feuilles|Écrase la menthe, ajoute whisky et glace pilée.",
+"Rob Roy|1|Coupe|wh:5 cl,vr:2,5 cl,an:2 traits|Remue avec de la glace, filtre.",
+"Whisky pomme|1|Grand verre|wh:5 cl,jm:12 cl|Verse sur glaçons, remue.",
+"Whisky limonade|1|Grand verre|wh:5 cl,jc:3 cl,li:10 cl|Verse sur glaçons, remue.",
+"Hot toddy|1|Mug|wh:4 cl,mi:2 cl,jc:2 cl|Mélange, complète d’eau chaude.",
+"Godfather|1|Verre court|wh:4 cl,am:2 cl|Remue sur glaçons.",
+"Cognac sour|1|Verre court|co:5 cl,jc:3 cl,ss:2 cl|Secoue, filtre sur glaçons.",
+"Between the sheets|1|Coupe|co:3 cl,rb:3 cl,ts:3 cl,jc:2 cl|Secoue, filtre.",
+"French connection|1|Verre court|co:4 cl,am:2 cl|Remue sur glaçons.",
+"Cognac ginger|1|Grand verre|co:4 cl,gb:12 cl,jv:1 cl|Verse sur glaçons, remue.",
+"Brandy Alexander|1|Coupe|co:3 cl,cx:3 cl,cr:3 cl|Secoue, filtre.",
+"Amaretto tonic|1|Grand verre|am:5 cl,to:12 cl|Verse sur glaçons, remue.",
+"Amaretto coca|1|Grand verre|am:5 cl,cl:12 cl|Verse sur glaçons, remue.",
+"Amaretto orange|1|Grand verre|am:5 cl,jo:12 cl|Verse sur glaçons, remue.",
+"Crème au café|1|Verre court|lc:5 cl,cr:3 cl|Verse la liqueur sur glaçons, ajoute la crème.",
+"Campari soda|1|Grand verre|ca:5 cl,so:10 cl|Verse sur glaçons, remue.",
+"Aperol tonic|1|Grand verre|ap:5 cl,to:10 cl|Verse sur glaçons, remue.",
+"Aperol orange|1|Grand verre|ap:5 cl,jo:10 cl|Verse sur glaçons, remue.",
+"Vermouth tonic|1|Grand verre|vr:6 cl,to:12 cl|Verse sur glaçons, remue.",
+"Porto tonic|1|Grand verre|po:6 cl,to:12 cl|Verse sur glaçons, remue.",
+"Pastis|1|Grand verre|pa:2 cl|Ajoute 5 à 6 volumes d’eau fraîche et des glaçons.",
+"Perroquet|1|Grand verre|pa:2 cl,sm:2 cl|Ajoute eau fraîche et glaçons.",
+"Tomate|1|Grand verre|pa:2 cl,gr:1 cl|Ajoute eau fraîche et glaçons.",
+"Kalimotxo|1|Grand verre|vn:10 cl,cl:10 cl|Verse sur glaçons.",
+"Sangria express|1|Grand verre|vn:12 cl,jo:5 cl,ts:2 cl,li:5 cl|Mélange sur glaçons.",
+"Spritz blanc|1|Grand verre|vb:10 cl,so:10 cl|Verse sur glaçons.",
+"Cendrillon|0|Grand verre|jo:8 cl,ja:8 cl,jc:2 cl,gr:1 cl|Secoue, verse sur glaçons.",
+"Mojito fraise sans alcool|0|Grand verre|fr:4 fraises,jv:3 cl,ss:2 cl,me:8 feuilles,so:à compléter|Écrase fraises et menthe, ajoute glace et eau gazeuse.",
+"Mojito coco sans alcool|0|Grand verre|lk:3 cl,jv:3 cl,ss:2 cl,me:8 feuilles,so:à compléter|Écrase la menthe, ajoute le reste sur glace.",
+"Limonade fraise|0|Grand verre|fr:5 fraises,jc:3 cl,ss:2 cl,li:15 cl|Écrase les fraises, ajoute le reste.",
+"Citron pressé|0|Grand verre|jc:6 cl,ss:3 cl,so:15 cl|Mélange sur glaçons.",
+"Orangeade|0|Grand verre|jo:10 cl,so:10 cl|Verse sur glaçons.",
+"Cranberry citron|0|Grand verre|jr:10 cl,jc:2 cl,li:10 cl|Verse sur glaçons.",
+"Ginger lemon|0|Grand verre|gb:15 cl,jc:3 cl|Verse sur glaçons.",
+"Latte glacé|0|Grand verre|ex:8 cl,la:10 cl,mi:1 cl|Mélange sur glaçons.",
+"Lassi fraise|0|Grand verre|fr:6 fraises,la:15 cl,mi:1 cl|Mixe avec de la glace.",
+"Mangue-passion|0|Grand verre|jg:8 cl,jf:4 cl,so:à compléter|Verse sur glaçons, complète d’eau gazeuse.",
+"Passion fizz|0|Grand verre|jf:6 cl,jv:1 cl,so:à compléter|Verse sur glaçons, complète d’eau gazeuse.",
+"Mule passion|0|Mug|jf:4 cl,gb:12 cl,jv:1 cl|Verse sur glaçons.",
+"Coco fizz|0|Grand verre|ec:15 cl,jv:2 cl,me:4 feuilles|Écrase la menthe, ajoute le reste.",
+"Coco-ananas|0|Grand verre|ec:10 cl,ja:8 cl,jv:1 cl|Verse sur glaçons.",
+"Pomme-menthe|0|Grand verre|jm:12 cl,me:6 feuilles,jc:1 cl,so:à compléter|Écrase la menthe, ajoute le reste.",
+"Pomme-cranberry|0|Grand verre|jm:8 cl,jr:8 cl,so:à compléter|Verse sur glaçons.",
+"Tonic concombre|0|Grand verre|to:15 cl,cc:4 rondelles,me:4 feuilles|Verse sur glaçons, ajoute concombre et menthe.",
+"Diabolo grenadine|0|Grand verre|li:25 cl,gr:3 cl|Verse le sirop, complète de limonade.",
+"Lait menthe|0|Grand verre|la:20 cl,sm:3 cl|Verse le sirop, complète de lait froid.",
+"Lait grenadine|0|Grand verre|la:20 cl,gr:3 cl|Verse le sirop, complète de lait froid.",
+"Hugo|1|Grand verre|pr:10 cl,fs:3 cl,so:3 cl,me:6 feuilles|Verse sur glaçons, ajoute la menthe.",
+"Limoncello spritz|1|Grand verre|lm:4 cl,pr:8 cl,so:3 cl|Verse sur glaçons dans cet ordre.",
+"Limoncello tonic|1|Grand verre|lm:5 cl,to:12 cl|Verse sur glaçons, remue.",
+"Baileys on ice|1|Verre court|bl:6 cl|Verse sur glaçons.",
+"Mudslide|1|Verre court|vo:3 cl,lc:3 cl,bl:3 cl|Secoue, filtre sur glaçons.",
+"Champagne cocktail|1|Flûte|cg:12 cl,co:1,5 cl,an:2 traits,ss:1 cl|Verse cognac, sirop et angostura, complète de champagne.",
+"Royal framboise|1|Flûte|pr:10 cl,lf:2 cl|Verse la liqueur, complète de prosecco.",
+"Gin framboise|1|Grand verre|gi:5 cl,fb:6 framboises,to:12 cl|Écrase les framboises, ajoute gin, glace et tonic.",
+"Gin romarin|1|Grand verre|gi:5 cl,jp:6 cl,to:6 cl,rm:1 brin|Verse sur glaçons, frotte le romarin sur le bord.",
+"Pink lady|1|Coupe|gi:5 cl,jc:2 cl,gr:1,5 cl,oe:1 blanc|Secoue sans glace puis avec de la glace, filtre.",
+"Dirty martini|1|Verre à martini|gi:6 cl,vs:1 cl,ol:3 olives|Remue avec de la glace, filtre, ajoute les olives.",
+"Vin chaud|1|Mug|vn:15 cl,cn:1 bâton,or:2 tranches,su:2 cuillères|Chauffe doucement sans bouillir, sers chaud.",
+"Shirley Temple classique|0|Grand verre|ga:15 cl,gr:2 cl|Verse sur glaçons, remue.",
+"Arnold Palmer|0|Grand verre|tc:10 cl,jc:4 cl,ss:2 cl|Verse sur glaçons, remue.",
+"Thé glacé citron|0|Grand verre|tc:15 cl,ct:2 tranches,ss:2 cl|Verse sur glaçons, ajoute le citron.",
+"Citron-gingembre chaud|0|Mug|gf:3 tranches,jc:3 cl,mi:2 cl|Infuse le gingembre dans l’eau chaude, ajoute citron et miel.",
+"Limonade romarin|0|Grand verre|rm:2 brins,jc:3 cl,ss:2 cl,so:15 cl|Écrase le romarin, ajoute le reste sur glace.",
+"Limonade orgeat|0|Grand verre|sg:3 cl,jc:3 cl,so:15 cl|Mélange sur glaçons.",
+"Smash framboise|0|Grand verre|fb:8 framboises,jc:3 cl,ss:2 cl,so:à compléter|Écrase les framboises, ajoute le reste sur glace.",
+"Diabolo framboise|0|Grand verre|li:25 cl,sf:3 cl|Verse le sirop, complète de limonade.",
+"Framboise-menthe|0|Grand verre|sf:3 cl,li:20 cl,me:4 feuilles|Écrase la menthe, ajoute le reste."
+];
+const C=RAW.map(r=>{const p=r.split("|");return{n:p[0],a:p[1]==="1",g:p[2],i:p[4]?p[3].replace(/(\d),(\d)/g,"$1¤$2").split(",").map(x=>{const k=x.split(":");return{id:k[0],q:k[1].replace("¤",",")}}):[],s:p[4]||p[3]}});
+const DQ={zo:"1 lanière de",zc:"1 lanière de",ct:"1 rondelle de",cv:"1 quartier de",or:"1 tranche d’",ol:"1",ce:"1",oe:"1",se:"1 pincée de",su:"1 cuillère de",pv:"1 tour de moulin de",tb:"2 traits de",wo:"2 traits de",cn:"1 pincée de",gf:"1 tranche de",rm:"1 brin de",af:"1 morceau d’"};
+const X={"Old fashioned":"zo,ce","Negroni":"zo","Manhattan":"ce","Martini dry":"ol,zc","Cosmopolitan":"zo","Bloody Mary":"se,pv,tb,wo","Bloody Maria":"tb,se","Virgin Mary":"tb,wo,pv,se","Margarita":"se!,cv","Margarita fraise":"se!","Tommy’s margarita":"se!","Moscow mule":"cv,gf","Gin tonic":"zc,rm","Americano":"zo","Aperol spritz":"or","Spritz Campari":"or","Garibaldi":"or","Whisky sour":"or,ce,oe","Amaretto sour":"ce,oe","Tequila sour":"oe","Gin fizz":"oe","Daiquiri":"cv","Piña colada":"af,ce","Virgin colada":"af,ce","Tequila sunrise":"or,ce","Sidecar":"zo,su!","Sangria express":"or,ct","French 75":"zc","Gimlet":"cv","Boulevardier":"zo","Hot toddy":"cn,ct","Dark ’n’ Stormy":"cv","Mexican mule":"cv","Whisky ginger":"cv","Limonade maison":"ct","Citron pressé":"ct","Ginger lemon":"gf","Citronnade miel-gingembre":"gf","Pomme-gingembre":"gf,cn","Bee’s knees":"zc","Lemon drop":"su!,zc","Tom Collins":"ct,ce","Pamplemousse tonic":"rm","Gin pamplemousse":"rm","Planteur":"cn"};
+Object.entries(X).forEach(([n,v])=>{const c=C.find(x=>x.n===n);if(c)v.split(",").forEach(s=>{const id=s.replace("!","");c.i.push({id,o:true,q:s.endsWith("!")?"pour le bord :":DQ[id]})})});
+let have=new Set(),tab="bar",noAlc=false,rndSel=null;
+try{have=new Set(JSON.parse(localStorage.getItem("bar")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("bar",JSON.stringify([...have]))}catch(e){}};
+const $=s=>document.querySelector(s);
+const miss=c=>c.i.filter(x=>!x.o&&!have.has(x.id));
+let fl="all";
+const FL=c=>fl==="all"||(fl==="no")===!c.a;
+const fchips=()=>[["all","Tous"],["no","Sans alcool"],["yes","Avec alcool"]].map(([k,t])=>`<button class="chip${fl===k?" on":""}" data-f="${k}">${t}</button>`).join("");
+const COL={gr:"#e63946",jr:"#c9184a",ca:"#d00000",ap:"#ff7b00",cs:"#7b2cbf",fr:"#ef476f",jt:"#c1121f",jo:"#ffa62b",ja:"#ffc300",jg:"#ffb703",jp:"#ff8fa3",lc:"#7f5539",ex:"#6f4e37",cl:"#7f5539",jv:"#6bbf59",me:"#2a9d8f",ba:"#38b000",cc:"#80b918",sm:"#2bd9a0",jm:"#a7c957",lk:"#8ecae6",mi:"#e8a317",bi:"#e6a817",pr:"#e9c46a",vb:"#d4c26a",to:"#48cae4",jc:"#e9d758",cr:"#d9c5a0"};
+const ORD=Object.keys(COL);
+const col=c=>COL[ORD.find(k=>c.i.some(x=>x.id===k))]||"#1f8a7d";
+const EM={"Coupe":"🍸","Verre à martini":"🍸","Verre à bord salé":"🍸","Flûte":"🥂","Verre court":"🥃","Mug":"☕","Verre à vin":"🍷"};
+const emo=c=>EM[c.g]||"🍹";
+const ICO={Alcools:"🥃",Jus:"🍊","Sodas et autres":"🫧","Sirops et frais":"🍯","Garnitures et extras":"🍋"};
+const P={tall:"M30 16h40l-4 74H34z",short:"M26 38h48l-4 52H30z",coupe:"M16 28h68c0 22-14 36-34 36S16 50 16 28z",martini:"M14 24h72L50 62z",flute:"M40 12h20l-3 56H43z",mug:"M24 26h44l-4 62H28z",wine:"M30 20h40c0 26-8 40-20 40S30 46 30 20z"},LV={tall:26,short:46,coupe:34,martini:30,flute:20,mug:34,wine:30},ST={coupe:64,martini:62,flute:68,wine:60},SK={"Coupe":"coupe","Verre à martini":"martini","Verre à bord salé":"martini","Flûte":"flute","Verre court":"short","Mug":"mug","Verre à vin":"wine"};
+const glass=c=>{const s=SK[c.g]||"tall",L=LV[s],ids=c.i.map(x=>x.id),cs=ORD.filter(k=>ids.includes(k)).slice(0,3).map(k=>COL[k]);if(!cs.length)cs.push("#9ad1cb");const h=(100-L)/cs.length;
+const b=cs.map((x,i)=>`<rect x="0" y="${L+i*h}" width="100" height="${h+1}" fill="${x}"/>`).join("");
+const fz=ids.some(k=>["so","to","pr","li","gb","cl"].includes(k))?`<g fill="#fff" opacity=".7"><circle cx="44" cy="${L+14}" r="2"/><circle cx="56" cy="${L+26}" r="2.5"/><circle cx="50" cy="${L+7}" r="1.5"/></g>`:"";
+const st=ST[s]?`<path d="M50 ${ST[s]}v26M34 90h32" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>`:"";
+const gc=ids.includes("jv")?"#6bbf59":ids.includes("jc")?"#f4d03f":ids.includes("jo")?"#ff9f1c":ids.includes("fr")?"#ef476f":ids.includes("me")?"#2a9d8f":"";
+const gar=gc?`<circle cx="72" cy="${s==="tall"?18:L-2}" r="8" fill="${gc}" stroke="#fff" stroke-width="1.5"/>`:"";
+const sw=s==="tall"?`<path d="M54 6L60 88" stroke="${cs[0]}" stroke-width="3"/>`:"";
+const mg=s==="mug"?`<path d="M66 38h8a8 8 0 0 1 0 22h-9" fill="none" stroke="currentColor" stroke-width="3"/>`:"";
+return `<svg viewBox="0 0 100 100" class="gl" aria-hidden="true"><defs><clipPath id="k${s}"><path d="${P[s]}"/></clipPath></defs>${sw}<g clip-path="url(#k${s})">${b}${fz}</g><path d="${P[s]}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>${st}${mg}${gar}</svg>`};
+function card(c,open){
+const m=miss(c);
+return `<div class="card" style="--c:${col(c)}"><details${open?" open":""}><summary><span class="em">${glass(c)}</span><span class="tx"><span class="nm">${c.n}</span><br><span class="tag">${c.g} · ${c.a?"avec alcool":"sans alcool"}</span></span>${m.length?`<span class="miss">Il manque ${m.length}</span>`:""}</summary><div class="body"><div class="pic">${glass(c)}</div><ul>${c.i.map(x=>`<li class="${have.has(x.id)||x.o?"":"no"}">${x.q}${x.q.slice(-1)==="’"?"":" "}${NAME[x.id].toLowerCase()}${x.o?" (facultatif"+(have.has(x.id)?", tu l’as ✓":"")+")":have.has(x.id)?"":" (manquant)"}</li>`).join("")}</ul><p>${c.s}</p></div></details></div>`}
+function bar(){
+$("#sub").textContent="Coche ce que tu as à la maison. Les glaçons sont toujours comptés.";
+$("#v-bar").innerHTML=Object.entries(ING).map(([g,o])=>`<div class="cat"><div class="cat-h"><span class="cat-i">${ICO[g]||""}</span><h2>${g}</h2><span class="cat-n">${Object.keys(o).filter(k=>have.has(k)).length}/${Object.keys(o).length}</span></div><div class="chips">${Object.entries(o).map(([k,v])=>`<button class="chip${have.has(k)?" on":""}" data-k="${k}" aria-pressed="${have.has(k)}">${v}</button>`).join("")}</div></div>`).join("")+`<div class="tools"><button class="chip" id="all">Tout cocher</button><button class="chip" id="none">Tout vider</button></div>`;
+}
+function list(){
+$("#sub").textContent="Cocktails possibles avec ton bar.";
+const f=C.filter(FL);
+const ok=f.filter(c=>!miss(c).length),one=f.filter(c=>miss(c).length===1),rest=f.filter(c=>miss(c).length>1);
+$("#v-list").innerHTML=`<div class="chips">${fchips()}</div><h2>Prêts à préparer (${ok.length})</h2>`+(ok.length?ok.map(c=>card(c)).join(""):`<p class="empty">Rien pour l’instant. Coche plus d’ingrédients dans Mon bar.</p>`)+`<h2>Il manque un ingrédient (${one.length})</h2>`+(one.length?one.map(c=>card(c)).join(""):`<p class="empty">Aucun cocktail à un ingrédient près.</p>`)+(rest.length?`<h2>Les autres (${rest.length})</h2>`+rest.map(c=>card(c)).join(""):"");
+}
+function rnd(){
+$("#sub").textContent="Laisse-toi surprendre.";
+$("#v-rnd").innerHTML=`<div class="chips" style="margin-bottom:12px">${fchips()}</div><button class="btn" id="go1">Surprends-moi avec mon bar</button><button class="btn ghost" id="go2">N’importe quel cocktail</button><div id="res">${rndSel?card(rndSel,true):""}</div>`;
+}
+function pick(onlyHave){
+let f=C.filter(FL);
+if(onlyHave){const ok=f.filter(c=>!miss(c).length);if(!ok.length){rndSel=null;rnd();$("#res").innerHTML=`<p class="empty">Aucun cocktail réalisable avec ton bar. Ajoute des ingrédients ou essaie « N’importe quel cocktail ».</p>`;return}f=ok}
+rndSel=f[Math.floor(Math.random()*f.length)];rnd();
+}
+let qs={st:0,i:0,a:{},m:"free",j:{}};
+const Q=[
+{k:"a",t:"Plutôt avec ou sans alcool ?",o:[["yes","Avec alcool"],["no","Sans alcool"],["any","Peu importe"]]},
+{k:"s",t:"Envie de quelque chose de…",o:[["frais","Rafraîchissant"],["doux","Doux et gourmand"],["fort","Fort et corsé"],["leger","Léger, pour l’apéro"]]},
+{k:"g",t:"Quelle saveur vous fait envie ?",o:[["fruit","Fruitée"],["acide","Acidulée, citronnée"],["amer","Amère"],["gourmand","Crémeuse, gourmande"],["frais","Herbacée, fraîche"],["any","Je ne sais pas"]]},
+{k:"b",t:"Un alcool que vous aimez en particulier ?",o:[["rhum","Rhum"],["gin","Gin"],["vodka","Vodka"],["tequila","Tequila"],["brun","Whisky ou cognac"],["apero","Vin, bulles ou apéritif"],["any","Aucune préférence"]]},
+{k:"p",t:"Avec des bulles ?",o:[["yes","Oui, pétillant"],["no","Non, plutôt plat"],["any","Peu importe"]]}];
+const ACT=()=>Q.filter(q=>!(q.k==="b"&&qs.a.a==="no"));
+const SOFT=["jo","ja","jr","jp","jt","jm","jg","jf","lk","la","ec","li","gb","cl","ga","to","so","tc"],FZ=["so","to","pr","li","gb","cl","ga","cg","bi"],BASE={rb:"rhum",rn:"rhum",ch:"rhum",gi:"gin",vo:"vodka",te:"tequila",wh:"brun",co:"brun",pr:"apero",vb:"apero",vn:"apero",cg:"apero",bi:"apero",ap:"apero",ca:"apero",vr:"apero",vs:"apero",po:"apero",pa:"apero"};
+const SL={frais:"rafraîchissant",doux:"doux et gourmand",fort:"corsé",leger:"léger"},TL={fruit:"fruité",acide:"acidulé",amer:"amer",gourmand:"gourmand",frais:"frais et herbacé"},BL={rhum:"à base de rhum",gin:"à base de gin",vodka:"à base de vodka",tequila:"à base de tequila",brun:"whisky ou cognac",apero:"vin, bulles ou apéritif"};
+function tg(c){const ids=c.i.filter(x=>!x.o).map(x=>x.id),h=l=>l.some(k=>ids.includes(k));
+const T={fruit:h(["ja","jr","jg","jf","jm","fb","fr","lp","sf","lf"]),acide:h(["jc","jv","jp"]),amer:h(["ca","ap","to","an","vr"]),gourmand:h(["cr","la","lk","lc","bl","am","cx"]),frais:h(["me","ba","cc","rm","sm"])};
+const fiz=h(FZ),b=ids.map(k=>BASE[k]).find(Boolean)||null,hot=/chaud|toddy|irish/i.test(c.n);
+const fort=c.a&&!h(SOFT)&&["Verre court","Coupe","Verre à martini","Verre à bord salé"].includes(c.g);
+const S={fort,frais:!fort&&!hot&&(fiz||T.acide||T.frais)&&["Grand verre","Mug"].includes(c.g),doux:T.gourmand||(T.fruit&&!T.amer),leger:fiz&&(b==="apero"||!c.a)};
+return{T,S,fiz,b}}
+function reco(){const a=qs.a,out=[];C.forEach(c=>{if((a.a==="yes"&&!c.a)||(a.a==="no"&&c.a))return;if(qs.m==="stock"&&miss(c).length)return;const t=tg(c);let sc=0,why=[];
+if(t.S[a.s]){sc+=3;why.push(SL[a.s])}
+if(a.g&&a.g!=="any"&&t.T[a.g]){sc+=3;why.push(TL[a.g])}
+if(a.b&&a.b!=="any"&&a.a!=="no"){if(t.b===a.b){sc+=4;why.push(BL[a.b])}else if(c.a)sc-=1}
+if(a.p==="yes"){if(t.fiz){sc+=2;why.push("pétillant")}else sc-=2}else if(a.p==="no"){t.fiz?sc-=2:sc+=1}
+sc+=qs.j[c.n]??(qs.j[c.n]=Math.random()*.9);out.push({c,sc,why})});return out.sort((x,y)=>y.sc-x.sc).slice(0,3)}
+const GP={"Grand verre":"dans un grand verre bien frais","Coupe":"dans une coupe élégante","Flûte":"dans une flûte","Verre court":"dans un verre court sur glaçons","Mug":"dans un mug","Verre à martini":"dans un verre à martini givré","Verre à vin":"dans un verre à vin","Verre à bord salé":"dans un verre au bord salé"};
+const AT={rhum:"Le rhum apporte une attaque chaude, aux notes de canne et de vanille.",gin:"Le gin donne une attaque végétale, avec des notes de genièvre et d’agrumes.",vodka:"La vodka reste discrète et laisse la vedette aux autres saveurs.",tequila:"La tequila apporte une touche végétale et légèrement poivrée.",brun:"Le whisky ou le cognac apporte des notes boisées, rondes et chaleureuses.",apero:"L’entrée en bouche est légère et élégante."};
+const FR={ja:"l’ananas tropical",jg:"la mangue sucrée",jf:"l’acidité du fruit de la passion",jr:"la cranberry, légèrement acide",fr:"la fraise gourmande",fb:"la framboise",jp:"l’amère vivacité du pamplemousse",jo:"l’orange juteuse",jc:"le citron vif",jv:"le citron vert",jm:"la pomme croquante",lk:"la douceur de la coco",ec:"la fraîcheur de l’eau de coco",ex:"l’amertume torréfiée du café",lc:"les notes de café",me:"la menthe fraîche",ba:"le basilic",cc:"le concombre",rm:"le romarin",gb:"le piquant du gingembre",mi:"la rondeur du miel",gr:"la grenadine",cr:"la crème onctueuse",la:"le lait onctueux",am:"l’amande de l’amaretto",ca:"l’amertume du Campari",ap:"l’orange amère de l’Aperol",cs:"le cassis",to:"le tonic, légèrement amer",cl:"le cola",so:"les bulles fines",pr:"les bulles du prosecco",cg:"les bulles du champagne",vr:"les notes herbacées du vermouth",ts:"l’orange du triple sec",jt:"la tomate relevée",lp:"la pêche",li:"la limonade pétillante",ga:"le ginger ale",bl:"la douceur crémeuse",lm:"le citron du limoncello",fs:"la fleur de sureau",po:"le porto",vb:"le vin blanc",vn:"le vin rouge",pa:"l’anis",an:"quelques gouttes d’angostura épicées",cx:"le cacao",sm:"la menthe",sf:"la framboise",sg:"l’amande douce de l’orgeat",lf:"la framboise",tc:"le thé glacé"};
+function speech(c,why){const t=tg(c),ids=c.i.filter(x=>!x.o).map(x=>x.id);
+const d=[...new Set(ids.filter(k=>FR[k]).map(k=>FR[k]))].slice(0,3);
+const list=d.length>1?d.slice(0,-1).join(", ")+" et "+d[d.length-1]:d[0]||"";
+const hot=/chaud|toddy|irish/i.test(c.n);
+const fin=hot?"Servi chaud, il réchauffe en douceur.":t.S.fort?"La finale est longue et chaleureuse : un cocktail pour prendre son temps.":t.S.leger?"Léger et pétillant, c’est l’accompagnement idéal d’un apéritif.":t.S.frais?"La finale est vive et désaltérante, parfaite pour se rafraîchir.":t.S.doux?"La finale est ronde et douce, très facile à boire.":"Un équilibre harmonieux, du premier au dernier verre.";
+return [`Je vous propose le ${c.n}, servi ${GP[c.g]||"dans un verre frais"}.`,why.length?`Il correspond à ce que vous m’avez décrit : ${why.join(", ")}.`:"",t.b?AT[t.b]:(c.a?"":"Sans alcool, tout repose sur les fruits et les saveurs fraîches."),list?`En bouche, on retrouve ${list}.`:"",fin,c.a?"":"Zéro alcool, mais aucun compromis sur le goût."].filter(Boolean).join(" ")}
+function qv(){
+$("#sub").textContent="À poser à voix haute à votre client.";
+const el=$("#v-q"),A=ACT();
+const modes=`<div class="chips"><button class="chip${qs.m==="free"?" on":""}" data-m="free">Sans tenir compte du stock</button><button class="chip${qs.m==="stock"?" on":""}" data-m="stock">Avec mon stock</button></div>`;
+window.scrollTo(0,0);
+if(!qs.st){el.innerHTML=`<h2>Trouver le cocktail idéal</h2><p class="sub">Posez quelques questions à votre client : l’appli propose ensuite trois cocktails qui lui correspondent.</p><h2>Propositions</h2>${modes}<button class="btn" data-qx="start" style="margin-top:18px">Commencer le questionnaire</button>`;return}
+if(qs.i>=A.length){const r=reco(),rk=["Premier choix","Deuxième choix","Troisième choix"];
+el.innerHTML=`<h2>Ce qui lui irait</h2>${modes}`+(r.length?r.map((x,i)=>`<p class="why">${rk[i]} : ${x.why.join(" · ")||"à découvrir"}</p>`+`<blockquote class="speech">« ${speech(x.c,x.why)} »</blockquote>`+card(x.c,i===0)).join(""):`<p class="empty">Aucun cocktail ne correspond${qs.m==="stock"?" avec le stock actuel. Essayez « Sans tenir compte du stock » ou complétez Mon bar.":"."}</p>`)+`<button class="btn" data-qx="restart" style="margin-top:14px">Nouveau client</button>`;return}
+const q=A[qs.i];
+el.innerHTML=`<div class="prog"><i style="width:${qs.i/A.length*100}%"></i></div><p class="tag">Question ${qs.i+1} sur ${A.length}</p><p class="q-big">${q.t}</p><div class="opts">${q.o.map(([v,t])=>`<button class="opt" data-qa="${q.k}|${v}">${t}</button>`).join("")}</div><button class="chip" data-qx="back" style="margin-top:14px">Retour</button>`}
+function show(t){tab=t;["bar","list","rnd","q"].forEach(x=>$("#v-"+x).hidden=x!==t);document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));({bar,list,rnd,q:qv})[t]();$("#sub").parentElement.querySelector("h1").textContent={bar:"Mon bar 🍾",list:"Cocktails 🍹",rnd:"Surprise 🎲",q:"Questionnaire 🗣️"}[t];window.scrollTo(0,0)}
+document.addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;
+if(b.dataset.t)return show(b.dataset.t);
+if(b.dataset.k){const k=b.dataset.k;have.has(k)?have.delete(k):have.add(k);save();b.classList.toggle("on");b.setAttribute("aria-pressed",have.has(k));const ct=b.closest(".cat");if(ct)ct.querySelector(".cat-n").textContent=ct.querySelectorAll(".chip.on").length+"/"+ct.querySelectorAll(".chip").length;return}
+if(b.id==="all"){Object.values(ING).forEach(g=>Object.keys(g).forEach(k=>have.add(k)));save();bar()}
+if(b.id==="none"){have.clear();save();bar()}
+if(b.dataset.m){qs.m=b.dataset.m;qv();return}
+if(b.dataset.qa){const[k,v]=b.dataset.qa.split("|");qs.a[k]=v;qs.i++;qv();return}
+if(b.dataset.qx){const x=b.dataset.qx;if(x==="start"){qs.st=1;qs.i=0;qs.a={};qs.j={}}if(x==="back"){qs.i>0?qs.i--:qs.st=0}if(x==="restart"){qs.st=0;qs.i=0;qs.a={};qs.j={}}qv();return}
+if(b.dataset.f){fl=b.dataset.f;rndSel=null;tab==="rnd"?rnd():list();return}
+
+if(b.id==="go1")pick(true);
+if(b.id==="go2")pick(false);
+});
+show("bar");
+</script>
+</body>
+</html>
